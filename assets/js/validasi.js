@@ -45,3 +45,38 @@ function hapusBaris(tombol) {
     tombol.closest("tr").remove();
     hitung();
 }
+
+function validasiTransaksi(form) {
+    var pesan = [];
+
+    if (form.nama_pelanggan.value.trim() === "") {
+        pesan.push("Nama pelanggan wajib diisi.");
+    }
+
+    var baris = document.querySelectorAll(".baris-item");
+    var terpakai = {};
+
+    for (var i = 0; i < baris.length; i++) {
+        var jadwal = baris[i].querySelector("select").value;
+        var jumlah = Number(baris[i].querySelector("input").value);
+        var no = "Item " + (i + 1) + ": ";
+
+        if (jadwal === "") {
+            pesan.push(no + "jadwal wajib dipilih.");
+        } else if (terpakai[jadwal]) {
+            pesan.push(no + "jadwal sudah dipilih di item lain.");
+        } else {
+            terpakai[jadwal] = true;
+        }
+
+        if (!(jumlah >= 1 && jumlah <= 10)) {
+            pesan.push(no + "jumlah tiket harus 1 sampai 10.");
+        }
+    }
+
+    if (pesan.length > 0) {
+        alert(pesan.join("\n"));
+        return false;
+    }
+    return true;
+}

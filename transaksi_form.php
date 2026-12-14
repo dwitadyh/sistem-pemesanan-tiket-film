@@ -29,7 +29,7 @@ $hasil = mysqli_query($koneksi, $sql);
 <body>
     <h1>Transaksi Baru</h1>
 
-    <form action="transaksi_proses.php" method="post">
+    <form action="transaksi_proses.php" method="post" onsubmit="return validasiTransaksi(this)">
         <label for="nama_pelanggan">Nama Pelanggan</label>
         <input type="text" id="nama_pelanggan" name="nama_pelanggan" maxlength="100">
 
