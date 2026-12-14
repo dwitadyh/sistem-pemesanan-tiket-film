@@ -24,6 +24,7 @@ $hasil = mysqli_query($koneksi, $sql);
         th { background: #1f3864; color: #fff; }
         button { margin-top: 12px; padding: 6px 16px; }
     </style>
+    <script src="assets/js/validasi.js"></script>
 </head>
 <body>
     <h1>Transaksi Baru</h1>
@@ -38,7 +39,7 @@ $hasil = mysqli_query($koneksi, $sql);
             </tr>
             <tr class="baris-item">
                 <td>
-                    <select name="jadwal_id[]">
+                    <select name="jadwal_id[]" onchange="hitung()">
                         <option value="">-- Pilih jadwal --</option>
                         <?php while ($j = mysqli_fetch_assoc($hasil)) { ?>
                             <option value="<?php echo (int) $j["id"]; ?>" data-harga="<?php echo (int) $j["harga"]; ?>">
@@ -48,7 +49,7 @@ $hasil = mysqli_query($koneksi, $sql);
                     </select>
                 </td>
                 <td class="harga">0</td>
-                <td><input type="number" name="jumlah[]" value="1" min="1" max="10"></td>
+                <td><input type="number" name="jumlah[]" value="1" min="1" max="10" oninput="hitung()"></td>
                 <td class="sub">0</td>
                 <td><button type="button">Hapus</button></td>
             </tr>
