@@ -22,3 +22,26 @@ function hitung() {
 
     document.getElementById("total").textContent = rupiah(total);
 }
+
+function tambahBaris() {
+    var tabel = document.getElementById("tabel-item");
+    var baru = tabel.querySelector(".baris-item").cloneNode(true);
+
+    baru.querySelector("select").selectedIndex = 0;
+    baru.querySelector("input").value = 1;
+
+    tabel.tBodies[0].appendChild(baru);
+    hitung();
+}
+
+function hapusBaris(tombol) {
+    var baris = document.querySelectorAll(".baris-item");
+
+    if (baris.length <= 1) {
+        alert("Minimal harus ada satu item.");
+        return;
+    }
+
+    tombol.closest("tr").remove();
+    hitung();
+}

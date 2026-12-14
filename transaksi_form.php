@@ -51,11 +51,11 @@ $hasil = mysqli_query($koneksi, $sql);
                 <td class="harga">0</td>
                 <td><input type="number" name="jumlah[]" value="1" min="1" max="10" oninput="hitung()"></td>
                 <td class="sub">0</td>
-                <td><button type="button">Hapus</button></td>
+                <td><button type="button" onclick="hapusBaris(this)">Hapus</button></td>
             </tr>
         </table>
 
-        <p><button type="button">+ Tambah Item</button></p>
+        <p><button type="button" onclick="tambahBaris()">+ Tambah Item</button></p>
         <p>Total: Rp <strong id="total">0</strong></p>
 
         <button type="submit">Simpan Transaksi</button>
