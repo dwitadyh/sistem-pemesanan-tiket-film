@@ -93,6 +93,7 @@ CREATE TABLE `users` (
     `username` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
     `password` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
     `nama_lengkap` varchar(100) COLLATE utf8mb4_general_ci NOT NULL,
+    `role` varchar(10) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'pelanggan',
     `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
