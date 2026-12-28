@@ -48,11 +48,6 @@ function hapusBaris(tombol) {
 
 function validasiTransaksi(form) {
     var pesan = [];
-
-    if (form.nama_pelanggan.value.trim() === "") {
-        pesan.push("Nama pelanggan wajib diisi.");
-    }
-
     var baris = document.querySelectorAll(".baris-item");
     var terpakai = {};
 
