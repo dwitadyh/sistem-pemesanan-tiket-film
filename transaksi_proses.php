@@ -7,24 +7,17 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-// SEMENTARA: ganti dengan $_SESSION["user_id"] setelah login jadi
-$user_id = 1;
+// Pembeli diambil dari session (akun yang sedang login)
+$user_id = (int) $_SESSION["user_id"];
+$nama    = $_SESSION["nama_lengkap"];
 
 // Ambil data dari form
-$nama = isset($_POST["nama_pelanggan"]) ? trim($_POST["nama_pelanggan"]) : "";
 $ids  = isset($_POST["jadwal_id"]) ? (array) $_POST["jadwal_id"] : array();
 $jmls = isset($_POST["jumlah"]) ? (array) $_POST["jumlah"] : array();
 
 $errors = array();
 $items  = array();
 $sudah  = array();
-
-// Validasi nama pelanggan
-if ($nama === "") {
-    $errors[] = "Nama pelanggan tidak boleh kosong.";
-} elseif (strlen($nama) > 100) {
-    $errors[] = "Nama pelanggan maksimal 100 karakter.";
-}
 
 // Validasi tiap baris item
 foreach ($ids as $i => $jid) {
@@ -127,33 +120,19 @@ if (isset($koneksi)) {
     mysqli_close($koneksi);
 }
 
+if (empty($errors)) {
+    header("Location: transaksi_detail.php?id=" . $trx_id . "&status=sukses");
+    exit;
+}
+
+$judul_halaman = "Transaksi Gagal";
+require_once "header.php";
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Hasil Transaksi</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        h1 { color: #1f3864; }
-        .sukses { background: #e6f4ea; border-left: 5px solid #2e7d32; padding: 10px; }
-        .gagal { background: #fdecea; border-left: 5px solid #c0392b; padding: 10px; }
-    </style>
-</head>
-<body>
-<?php if (empty($errors)) { ?>
-    <h1>Transaksi Berhasil</h1>
-    <p class="sukses">Kode transaksi: <strong><?php echo htmlspecialchars($kode); ?></strong></p>
-    <p>Total: Rp <?php echo (int) $total; ?></p>
-<?php } else { ?>
-    <h1>Transaksi Gagal</h1>
-    <p class="gagal">Perbaiki kesalahan berikut:</p>
-    <ul>
-        <?php foreach ($errors as $pesan) { ?>
-            <li><?php echo htmlspecialchars($pesan); ?></li>
-        <?php } ?>
-    </ul>
-<?php } ?>
+<p class="gagal">Transaksi belum dapat disimpan. Perbaiki kesalahan berikut:</p>
+<ul>
+    <?php foreach ($errors as $pesan) { ?>
+        <li><?php echo htmlspecialchars($pesan); ?></li>
+    <?php } ?>
+</ul>
 <p><a href="transaksi_form.php">&laquo; Kembali ke form transaksi</a></p>
-</body>
-</html>
+<?php require_once "footer.php"; ?>
