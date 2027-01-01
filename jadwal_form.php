@@ -1,5 +1,6 @@
 <?php
 // jadwal form
+require_once "auth_admin.php";
 require_once "koneksi.php";
 
 $daftar_studio = array("Studio 1", "Studio 2", "Studio 3");
@@ -95,24 +96,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 $daftar_film = mysqli_query($koneksi, "SELECT id, judul FROM film ORDER BY judul ASC");
-?>
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title><?php echo $edit ? "Ubah Jadwal" : "Tambah Jadwal"; ?></title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        h1 { color: #1f3864; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        input[type="number"], input[type="date"], input[type="time"], select { width: 320px; padding: 6px; }
-        button { margin-top: 16px; padding: 8px 20px; }
-        .gagal { background: #fdecea; border-left: 5px solid #c0392b; padding: 10px; width: 400px; }
-    </style>
-</head>
-<body>
-    <h1><?php echo $edit ? "Ubah Jadwal" : "Tambah Jadwal"; ?></h1>
+$judul_halaman = $edit ? "Ubah Jadwal" : "Tambah Jadwal";
+require_once "header.php";
+?>
 
     <?php if (!empty($errors)) { ?>
         <div class="gagal">
@@ -159,6 +146,4 @@ $daftar_film = mysqli_query($koneksi, "SELECT id, judul FROM film ORDER BY judul
         <button type="submit">Simpan</button>
         <a href="jadwal_data.php">Batal</a>
     </form>
-</body>
-</html>
-<?php mysqli_close($koneksi); ?>
+<?php mysqli_close($koneksi); require_once "footer.php"; ?>
