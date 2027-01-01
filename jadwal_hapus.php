@@ -1,6 +1,6 @@
 <?php
 // jadwal_hapus.php - Menghapus satu jadwal tayang (DELETE)
-
+require_once "auth_admin.php";
 // Hanya boleh dibuka lewat pengiriman form (POST)
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: jadwal_data.php");

@@ -1,6 +1,6 @@
 <?php
 // film_hapus.php - Menghapus satu film (DELETE)
-
+require_once "auth_admin.php";
 // Hanya boleh dibuka lewat pengiriman form (POST)
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: film_data.php');

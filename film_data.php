@@ -1,5 +1,6 @@
 <?php
 //film_data.php - Menampilkan data film
+require_once "auth_admin.php";
 require_once 'koneksi.php';
 
 $status = isset($_GET['status']) ? $_GET['status'] : '';
@@ -14,26 +15,11 @@ if ($hasil) {
 } else {
     $pesan_db = mysqli_error($koneksi);
 }
+
+$judul_halaman = "Data Film";
+require_once "header.php";
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Data Film</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        h1 { color: #1f3864; }
-        table { border-collapse: collapse; margin-top: 12px; }
-        th, td { border: 1px solid #999; padding: 6px 12px; text-align: left; }
-        th { background: #1f3864; color: #fff; }
-        .sukses { background: #e6f4ea; border-left: 5px solid #2e7d32; padding: 10px; }
-        .gagal { background: #fdecea; border-left: 5px solid #c0392b; padding: 10px; }
-        form.inline { display: inline; }
-    </style>
-</head>
-<body>
-    <h1>Data Film</h1>
     <?php if ($status === 'tersimpan') { ?>
         <p class="sukses">Data film berhasil disimpan.</p>
     <?php } elseif ($status === 'terhapus') { ?>
@@ -75,6 +61,4 @@ if ($hasil) {
             <?php } ?>
         </table>
     <?php mysqli_free_result($hasil); } ?>
-</body>
-</html>
-<?php mysqli_close($koneksi); ?>
+<?php mysqli_close($koneksi); require_once "footer.php"; ?>
