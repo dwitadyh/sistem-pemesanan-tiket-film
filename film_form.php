@@ -1,5 +1,6 @@
 <?php
 // film_form.php - form tambah film (CREATE), form dan proses dalam satu file
+require_once "auth_admin.php";
 require_once 'koneksi.php';
 
 $daftar_rating = array('SU', '13+', '17+', '21+');
@@ -94,24 +95,11 @@ elseif ($edit) {
     $rating = $lama['rating_usia'];
     $sinopsis = $lama['sinopsis'];
 }
+
+$judul_halaman = $edit ? "Ubah Film" : "Tambah Film";
+require_once "header.php";
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Tambah Film</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        h1 { color: #1f3864; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        input[type="text"], input[type="number"], select, textarea { width: 320px; padding: 6px; }
-        button { margin-top: 16px; padding: 8px 20px; }
-        .gagal { background: #fdecea; border-left: 5px solid #c0392b; padding: 10px; width: 400px; }
-    </style>
-</head>
-<body>
-    <h1>Tambah Film</h1>
     <?php if (!empty($errors)) { ?>
         <div class="gagal">
             <ul>
@@ -146,6 +134,4 @@ elseif ($edit) {
         <button type="submit">Simpan</button>
         <a href="film_data.php">Batal</a>
     </form>
-</body>
-</html>
-<?php mysqli_close($koneksi); ?>
+<?php mysqli_close($koneksi); require_once "footer.php"; ?>
