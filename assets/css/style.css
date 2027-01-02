@@ -1,0 +1,41 @@
+/* style.css - Gaya dasar seluruh halaman */
+:root { --warna: #1f3864; --gelap: #14274a; --muda: #eef2fa; }   /* warna tema: ganti di sini saja */
+
+body { font-family: "Segoe UI", Verdana, Arial, sans-serif; line-height: 1.6; color: #2b2b2b; background: #f7f8fb; margin: 0; }
+main { width: 900px; max-width: 90%; margin: 28px auto; }
+h1, a { color: var(--warna); }
+
+/* Menu atas */
+nav { background: var(--warna); padding: 14px 24px; overflow: hidden; }
+nav a { color: #fff; text-decoration: none; margin-right: 20px; }
+nav a:hover { text-decoration: underline; }
+nav .logo { color: #fff; font-weight: bold; margin-right: 24px; }
+nav .kanan { float: right; color: #fff; }
+
+/* Tabel */
+table { border-collapse: collapse; margin-top: 14px; background: #fff; }
+th, td { border: 1px solid #ccd3e0; padding: 8px 14px; text-align: left; }
+th { background: var(--warna); color: #fff; }
+tr:nth-child(even) { background: var(--muda); }
+
+/* Form dan tombol */
+label { display: block; margin-top: 14px; font-weight: bold; }
+input, select, textarea { width: 320px; max-width: 100%; padding: 8px; font-family: inherit; font-size: 16px; border: 1px solid #bbb; }
+td input[type="number"] { width: 70px; }
+button, .tombol { background: var(--warna); color: #fff; border: 0; padding: 9px 20px; margin-top: 14px; font-family: inherit; font-size: 15px; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .tombol:hover { background: var(--gelap); }
+form.inline { display: inline; }
+form.inline button { background: #a93226; margin: 0; padding: 4px 12px; }
+nav form.inline button { background: #fff; color: var(--warna); margin-left: 10px; }
+nav form.inline button:hover { background: #dde3f0; }
+
+/* Pesan dan dashboard */
+.sukses, .gagal { padding: 10px 14px; }
+.sukses { background: #e6f4ea; border-left: 5px solid #2e7d32; }
+.gagal { background: #fdecea; border-left: 5px solid #c0392b; }
+.kartu { display: inline-block; background: #fff; border-left: 5px solid var(--warna); padding: 14px 30px; margin: 16px 14px 16px 0; }
+.kartu span { display: block; font-size: 30px; font-weight: bold; color: var(--warna); }
+
+/* Login dan register */
+.kotak { width: 380px; max-width: 90%; margin: 60px auto; background: #fff; padding: 24px 32px; border-top: 5px solid var(--warna); }
+.kotak input { width: 100%; box-sizing: border-box; }
